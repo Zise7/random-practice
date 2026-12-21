@@ -1,0 +1,20 @@
+{
+  "name": "랜덤 스케일 · 코드 생성기",
+  "short_name": "랜덤 연습",
+  "description": "RANDOM PRACTICE — 오프라인에서도 쓰는 랜덤 스케일·코드 연습 생성기. 계이름 12음(♯/♭ 이명동음 확률 보정), 코드 9종, 스케일 10종, 직접 추가·활성화, 자동 넘김 타이머, 최근 기록, Supabase 설정 동기화.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B0D12",
+  "theme_color": "#0B0D12",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
