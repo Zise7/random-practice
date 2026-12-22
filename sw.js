@@ -1,14 +1,14 @@
 /* RANDOM PRACTICE — 오프라인 서비스 워커
    HTML(문서 이동)은 network-first + 캐시 fallback, 아이콘·매니페스트는 cache-first. */
-var CACHE_NAME = 'random-practice-v4';
+var CACHE_NAME = 'random-practice-v5';
 var ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon.svg',
-  './icon-192.png',
-  './icon-512.png',
-  './apple-touch-icon.png'
+  './rp-icon.svg',
+  './rp-icon-192.png',
+  './rp-icon-512.png',
+  './rp-apple-touch-icon.png'
 ];
 
 self.addEventListener('install', function (event) {
