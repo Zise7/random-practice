@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="랜덤 연습">
 <title>RANDOM PRACTICE · 랜덤 스케일 · 코드 생성기</title>
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="./rp-icon.svg">
-<link rel="icon" type="image/png" sizes="192x192" href="./rp-icon-192.png">
-<link rel="apple-touch-icon" href="./rp-apple-touch-icon.png">
+<link rel="manifest" href="./manifest-v6.webmanifest?v=6">
+<link rel="icon" type="image/svg+xml" href="./rp-icon.svg?v=6">
+<link rel="icon" type="image/png" sizes="192x192" href="./rp-icon-192.png?v=6">
+<link rel="apple-touch-icon" href="./rp-apple-touch-icon.png?v=6">
 <style>
 /* ===================== 기본 · 토큰 ===================== */
 *,*::before,*::after{box-sizing:border-box}
@@ -1855,7 +1855,7 @@ function bindEvents() {
   /* 서비스 워커 */
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
+      try { navigator.serviceWorker.register('./sw.js?v=6', { updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
     });
   }
 }
