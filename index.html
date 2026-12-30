@@ -291,6 +291,14 @@ input{font-family:inherit;color:var(--fg)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(14px);background:#E9EEF5;color:#0C1017;font-size:13px;font-weight:800;padding:10px 16px;border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s, transform .18s;z-index:130;max-width:calc(100vw - 28px);text-align:center;white-space:pre-line}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.warn{background:#FFB84D;color:#1B1203}
+
+/* ===== 누르는 요소만 꾹 누르기 글자 드래그 방지 =====
+   버튼·탭·문제 카드·칩·스위치 같은 '버튼 형식' 컨트롤에만 적용한다.
+   설명 문구·입력칸(input)·동기화 SQL·최근 기록 칩 글자는 그대로 선택·복사된다. */
+button,[role="button"],summary,.switch,.prompt-card,.note-chip,.item-chip,.del-btn,.pe-btn,.next-btn,.auto-btn,.mini-btn,
+.add-btn,.add-ok,.add-cancel,.mode-seg button,.timer-chips button,.set-quick button,.lang-seg button,.icon-btn,.sync-btn,.install-btn{
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+}
 </style>
 </head>
 <body>
@@ -1855,7 +1863,7 @@ function bindEvents() {
   /* 서비스 워커 */
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      try { navigator.serviceWorker.register('./sw.js?v=7', { updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
+      try { navigator.serviceWorker.register('./sw.js?v=8', { updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
     });
   }
 }
