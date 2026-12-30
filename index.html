@@ -1855,7 +1855,7 @@ function bindEvents() {
   /* 서비스 워커 */
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      try { navigator.serviceWorker.register('./sw.js?v=6', { updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
+      try { navigator.serviceWorker.register('./sw.js?v=7', { updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
     });
   }
 }
