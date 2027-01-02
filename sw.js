@@ -1,6 +1,6 @@
 /* RANDOM PRACTICE — 오프라인 서비스 워커
    HTML(문서 이동)·매니페스트(*.webmanifest)는 network-first + 캐시 fallback, 아이콘은 cache-first. */
-var CACHE_NAME = 'random-practice-v8';
+var CACHE_NAME = 'random-practice-v9';
 var ASSETS = [
   './',
   './index.html',

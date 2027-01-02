@@ -612,7 +612,7 @@ function normalizeState(raw) {
   if (Array.isArray(raw.customCodes)) {
     raw.customCodes.forEach(function (x) {
       var c = canonCode(x);
-      if (c && DEFAULT_CODES.indexOf(c) < 0 && cc.indexOf(c) < 0) cc.push(c);
+      if (c && DEFAULT_CODES.indexOf(c) < 0 && !cc.some(function (y) { return y.toLowerCase() === c.toLowerCase(); })) cc.push(c);
     });
   }
   st.customCodes = cc;
@@ -1219,7 +1219,17 @@ function closeAddRow(kind) {
 function addCustomCode(raw) {
   var c = canonCode(raw);
   if (!c) { showAddMsg('code', '코드 이름을 입력해 주세요.'); return false; }
-  if (allCodes().indexOf(c) >= 0) { showAddMsg('code', '이미 있는 코드예요 — 「' + prettyCode(c) + '」'); return false; }
+  /* 기본 코드(M/m 등)는 대소문자가 다른 별개 코드라 정확히 비교하고,
+     직접 추가한 코드는 대소문자만 다른 중복(maj7/MAJ7)을 같은 코드로 본다 */
+  var lower = c.toLowerCase();
+  var dup = allCodes().some(function (x) {
+    return DEFAULT_CODES.indexOf(x) >= 0 ? x === c : x.toLowerCase() === lower;
+  });
+  if (dup) {
+    var shown = allCodes().filter(function (x) { return DEFAULT_CODES.indexOf(x) >= 0 ? x === c : x.toLowerCase() === lower; })[0] || c;
+    showAddMsg('code', '이미 있는 코드예요 — 「' + prettyCode(shown) + '」');
+    return false;
+  }
   state.customCodes.push(c);
   state.codeOn[c] = true;
   commitSettings();
@@ -1463,6 +1473,30 @@ function applySyncDoc(d) {
     if (auto.on) { auto.lastTick = performance.now(); var pf = $('progressFill'); if (pf) pf.style.width = '0%'; }
     renderTimerUI();
     saveState();
+  } finally { syncApplying = false; }
+}
+
+/* 다른 탭에서 같은 앱 상태를 저장하면(storage) 이 탭의 메모리·화면도 그 값으로 맞춘다.
+   - 저장은 하지 않는다(다시 storage 이벤트를 만들어 왕복하지 않게).
+   - 지금 보던 문제(state.current)는 새 설정에서도 유효하면 그대로 둔다. */
+function applyExternalState(rawStr) {
+  var raw = null;
+  try { raw = JSON.parse(rawStr || 'null'); } catch (e) { return; }
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return;
+  syncApplying = true;
+  try {
+    var cur = state ? state.current : null;
+    var st = normalizeState(raw);
+    if (Array.isArray(raw.history)) st.history = raw.history.map(normalizeHistItem).filter(function (x) { return !!x; }).slice(0, HISTORY_MAX);
+    st.current = null;
+    st.updatedAt = Number(raw.updatedAt) || 0;
+    state = st;
+    if (state.timerSec <= 0 && auto.on) setAuto(false);
+    if (cur && isCurrentValid(cur)) state.current = cur;
+    renderAll();
+    if (!state.current) { if (!nextPrompt({ silent: true })) renderPrompt(true); }
+    if (auto.on) { auto.lastTick = performance.now(); var pf = $('progressFill'); if (pf) pf.style.width = '0%'; }
+    renderTimerUI();
   } finally { syncApplying = false; }
 }
 
@@ -1840,6 +1874,12 @@ function bindEvents() {
   window.addEventListener('focus', autoSync);
   window.addEventListener('online', autoSync);
 
+  /* 다중 탭 — 다른 탭이 상태를 저장하면 이 탭도 그 설정을 따라간다 */
+  window.addEventListener('storage', function (e) {
+    if (!e || e.key !== STORE_KEY || !e.newValue) return;
+    applyExternalState(e.newValue);
+  });
+
   /* 리사이즈 → 글자 맞춤 */
   var rz = 0;
   window.addEventListener('resize', function () {
@@ -1863,7 +1903,7 @@ function bindEvents() {
   /* 서비스 워커 */
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      try { navigator.serviceWorker.register('./sw.js?v=8', { updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
+      try { navigator.serviceWorker.register('./sw.js?v=9', { updateViaCache: 'none' }).catch(function () {}); } catch (e) {}
     });
   }
 }
